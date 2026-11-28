@@ -396,7 +396,7 @@ pub fn IpNetwork::supernet_of(
 ///|
 fn ip_address_iter(first : Address, last : Address) -> Iter[IpAddress] {
   let mut cursor = if first <= last { Some(first) } else { None }
-  Iter::new(fn() {
+  Iter(fn() {
     match cursor {
       None => None
       Some(address) => {
@@ -477,7 +477,7 @@ pub fn IpNetwork::subnets(
   }
   let end = self.cidr_.last()
   let mut cursor = Some(self.cidr_.network())
-  Iter::new(fn() {
+  Iter(fn() {
     match cursor {
       None => None
       Some(address) => {
@@ -530,7 +530,7 @@ pub fn IpNetwork::address_exclude(
   }
   let mut current = self.cidr_
   let target = other.cidr_
-  Iter::new(fn() {
+  Iter(fn() {
     if current.prefix() >= target.prefix() {
       return None
     }
