@@ -10,7 +10,13 @@ pub(all) enum Family {
 pub extend Family with Eq::{equal, not_equal}
 
 ///|
-pub extend Family with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend Family with Compare::{
+  compare,
+  lt as op_lt,
+  le as op_le,
+  gt as op_gt,
+  ge as op_ge,
+}
 
 ///|
 pub extend Family with Show::{output, to_string}
@@ -62,7 +68,13 @@ struct Address {
 pub extend Address with Eq::{equal, not_equal}
 
 ///|
-pub extend Address with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend Address with Compare::{
+  compare,
+  lt as op_lt,
+  le as op_le,
+  gt as op_gt,
+  ge as op_ge,
+}
 
 ///|
 pub extend Address with Show::{output}
