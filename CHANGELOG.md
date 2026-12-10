@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4
+
+- Restore compatibility with MoonBit stable for comparison extensions,
+  retaining the existing `op_*` aliases.
+- Adapt host iteration to the current standard library without changing
+  its public API.
+
 ## 0.3.3 — 2026-11-17
 
 - Add public, frozen CPython conformance vectors with separately counted semantic
