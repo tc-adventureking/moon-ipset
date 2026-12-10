@@ -11,7 +11,13 @@ struct IpInterface {
 pub extend IpInterface with Eq::{equal, not_equal}
 
 ///|
-pub extend IpInterface with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend IpInterface with Compare::{
+  compare,
+  lt as op_lt,
+  le as op_le,
+  gt as op_gt,
+  ge as op_ge,
+}
 
 ///|
 pub extend IpInterface with Show::{output}
