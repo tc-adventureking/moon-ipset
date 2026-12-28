@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "tc-adventureking/ipset"
 
 import {
@@ -101,9 +101,7 @@ pub fn Family::to_string(Self) -> String
 pub impl Show for Family
 
 #derive(Eq)
-pub struct Interval {
-  // private fields
-}
+type Interval
 pub fn Interval::equal(Self, Self) -> Bool
 pub fn Interval::first(Self) -> Address
 pub fn Interval::last(Self) -> Address
@@ -288,9 +286,7 @@ pub impl Show for IpNetwork
 pub impl @debug.Debug for IpNetwork
 
 #derive(Eq)
-pub struct IpSet {
-  // private fields
-}
+type IpSet
 pub fn IpSet::cidrs(Self) -> Array[Cidr]
 pub fn IpSet::contains(Self, Address) -> Bool
 pub fn IpSet::difference(Self, Self) -> Self
