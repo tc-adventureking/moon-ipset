@@ -2,9 +2,9 @@
 /// An inclusive interval in exactly one IP address family.
 /// Construct with `Interval::new`; endpoints cannot be changed afterwards.
 #derive(Eq)
-pub struct Interval {
-  priv lo : Address
-  priv hi : Address
+struct Interval {
+  lo : Address
+  hi : Address
 }
 
 ///|
@@ -39,8 +39,8 @@ pub fn Interval::last(self : Interval) -> Address {
 /// Intervals are sorted, non-overlapping, and non-adjacent within each family.
 /// IPv4 and IPv6 (including IPv4-mapped IPv6 addresses) remain distinct.
 #derive(Eq)
-pub struct IpSet {
-  priv ranges : Array[Interval]
+struct IpSet {
+  ranges : Array[Interval]
 }
 
 ///|

@@ -101,7 +101,12 @@ test "separate module consumes public API" {
   let next = address.next().unwrap()
   assert_eq(next.to_string(), "2001:db8::1:0:0")
   let interval = @net.Interval::new(address, next)
+  assert_true(interval.first() == address)
+  assert_true(interval.last() == next)
+  assert_true(interval == @net.Interval::new(address, next))
   let set = @net.IpSet::from_ranges([interval])
   assert_true(set.contains(address))
   assert_eq(set.intervals().length(), 1)
+  assert_true(set == @net.IpSet::from_ranges([interval]))
+  assert_true(set != @net.IpSet::empty())
 }
